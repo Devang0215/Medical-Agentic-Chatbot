@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     TAVILY_API_KEY: str = ""
     PINECONE_INDEX: str = "medical-agent-chatbot"
     OPENAI_CHAT_MODEL: str = "gpt-4.1-mini"
+    OLLAMA_MODEL: str = "llama3.2:3b"
     OPENAI_EMBED_MODEL: str = "text-embedding-3-small"
     OPENAI_VISION_MODEL: str = "gpt-4.1-mini"
     API_TOKEN: str = ""

@@ -5,7 +5,6 @@ from sentence_transformers import SentenceTransformer
 
 from app.config import settings
 
-# Local Embedding Model
 
 
 @lru_cache

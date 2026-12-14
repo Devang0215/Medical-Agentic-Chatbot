@@ -34,21 +34,13 @@ app.add_middleware(
 
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
-
-# -----------------------------
 # Request Models
-# -----------------------------
-
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
     history: list[dict[str, str]] = Field(default_factory=list, max_length=10)
 
-
-# -----------------------------
 # Authentication
-# -----------------------------
-
 
 def auth(authorization: str | None):
     if settings.API_TOKEN and not secrets.compare_digest(
@@ -56,11 +48,7 @@ def auth(authorization: str | None):
     ):
         raise HTTPException(status_code=401, detail="Invalid API token")
 
-
-# -----------------------------
 # Local Speech-to-Text
-# -----------------------------
-
 
 @lru_cache(maxsize=1)
 def get_whisper_model():
@@ -87,21 +75,13 @@ def transcribe_audio(data: bytes, filename: str = "audio.webm"):
             status_code=502, detail="Local speech transcription failed."
         )
 
-
-# -----------------------------
 # Frontend
-# -----------------------------
-
 
 @app.get("/", response_class=HTMLResponse)
 def home():
     return (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
 
-
-# -----------------------------
 # Health Check
-# -----------------------------
-
 
 @app.get("/api/health")
 def health():
@@ -113,11 +93,7 @@ def health():
         "llm": "local-ollama",
     }
 
-
-# -----------------------------
 # Text Chat
-# -----------------------------
-
 
 @app.post("/api/chat")
 def chat(
@@ -188,11 +164,7 @@ def chat(
             detail="AI service failed. Check server logs, Ollama, Pinecone and connectivity.",
         )
 
-
-# -----------------------------
 # Audio-to-Text
-# -----------------------------
-
 
 @app.post("/api/transcribe")
 async def transcribe(
